@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Sistema Escolar</title>
+
+<style>
+:root {
+  --primary: #0016e0;
+  --secondary: #3498db;
+  --success: #27ae60;
+  --danger: #e74c3c;
+  --bg: #f4f7f6;
+  --text: #333;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+header {
+  background: var(--primary);
+  color: white;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  border-top: 4px solid var(--secondary);
+}
+
+h3 {
+  margin-top: 0;
+  color: var(--primary);
+  font-size: 1.1rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: var(--secondary);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+button:hover { background: #2980b9; }
+
+ul { list-style: none; padding: 0; max-height: 150px; overflow-y: auto; }
+
+li {
+  background: #f9f9f9;
+  margin: 5px 0;
+  padding: 8px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  border-left: 3px solid var(--secondary);
+}
+
+/* --- SISTEMA DE LUZ E STATUS --- */
+.status-container {
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  font-weight: bold;
+}
+
+.luz {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.aprovado { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.luz-verde { background: var(--success); box-shadow: 0 0 15px var(--success); }
+
+.reprovado { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+.luz-vermelha { background: var(--danger); box-shadow: 0 0 15px var(--danger); }
+
+table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+th { background: #f2f2f2; }
+
+
+
+
+
+
+/* Footer */
+footer {
+  margin-top: 50px;
+  background: #111;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9rem;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>SISTEMA ESCOLAR</h2>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h3>Cadastrar Ano Letivo</h3>
+    <input type="number" id="anoLetivo">
+    <button onclick="salvarAno()">Salvar</button>
+    <p id="anoExibido"></p>
+  </div>
+
+  <div class="card">
+    <h3>Cadastrar Escola</h3>
+    <input type="text" id="nomeEscola" placeholder="Nome da Escola">
+    <button onclick="salvarEscola()">Salvar</button>
+    <ul id="listaEscolas"></ul>
+  </div>
+
+  <div class="card">
+    <h3>Cadastrar Turma</h3>
+    <input type="text" id="nomeTurma" placeholder="Ex: 1º Ano A">
+    <button onclick="salvarTurma()">Salvar</button>
+    <ul id="listaTurmas"></ul>
+  </div>
+
+  <div class="card">
+    <h3>Cadastrar Componente</h3>
+    <input type="text" id="nomeComp" placeholder="Ex: Matemática">
+    <button onclick="salvarComp()">Salvar</button>
+    <ul id="listaComp"></ul>
+  </div>
+
+  <div class="card">
+    <h3>Cadastrar Aluno</h3>
+    <input type="text" id="nomeAluno" placeholder="Nome do Aluno">
+    <button onclick="salvarAluno()">Salvar</button>
+    <ul id="listaAlunos"></ul>
+  </div>
+
+  <div class="card">
+    <h3>Lançar Notas</h3>
+    <label>Selecionar Aluno:</label>
+    <select id="alunoSelect"></select>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px;">
+      <div><label>N1:</label><input type="number" id="n1" min="0" max="10" step="0.1"></div>
+      <div><label>N2:</label><input type="number" id="n2" min="0" max="10" step="0.1"></div>
+      <div><label>N3:</label><input type="number" id="n3" min="0" max="10" step="0.1"></div>
+      <div><label>N4:</label><input type="number" id="n4" min="0" max="10" step="0.1"></div>
+      <div><label>N5:</label><input type="number" id="n5" min="0" max="10" step="0.1"></div>
+      <div><label>N6:</label><input type="number" id="n6" min="0" max="10" step="0.1"></div>
+      <div><label>N7:</label><input type="number" id="n7" min="0" max="10" step="0.1"></div>
+      <div><label>N8:</label><input type="number" id="n8" min="0" max="10" step="0.1"></div>
+    </div>
+
+    <label>Recup. 1º Sem:</label><input type="number" id="rec1" min="0" max="10">
+    <label>Recup. 2º Sem:</label><input type="number" id="rec2" min="0" max="10">
+    <label>Prova Final:</label><input type="number" id="final" min="0" max="10">
+
+    <button onclick="calcular()" style="margin-top:10px;">Calcular Média</button>
+
+    <div id="resultadoNotas"></div>
+  </div>
+
+</div>
+<footer>
+    <p>© 2026 Sistema Escolar - Yasmim Emanuelly,João Pedro,Israel,Sidney,Kemilly,Jorge e Julia</p>
+  </footer>
+
+<script>
+let escolas = JSON.parse(localStorage.getItem("escolas")) || [];
+let turmas = JSON.parse(localStorage.getItem("turmas")) || [];
+let componentes = JSON.parse(localStorage.getItem("componentes")) || [];
+let alunos = JSON.parse(localStorage.getItem("alunos")) || [];
+
+// Funções de Persistência
+function salvarAno(){
+    let ano = document.getElementById("anoLetivo").value;
+    localStorage.setItem("anoLetivo", ano);
+    document.getElementById("anoExibido").innerText = "Ano Atual: " + ano;
+}
+
+function salvarEscola(){
+    escolas.push(document.getElementById("nomeEscola").value);
+    localStorage.setItem("escolas", JSON.stringify(escolas));
+    listar("listaEscolas", escolas);
+}
+
+function salvarTurma(){
+    turmas.push(document.getElementById("nomeTurma").value);
+    localStorage.setItem("turmas", JSON.stringify(turmas));
+    listar("listaTurmas", turmas);
+}
+
+function salvarComp(){
+    componentes.push(document.getElementById("nomeComp").value);
+    localStorage.setItem("componentes", JSON.stringify(componentes));
+    listar("listaComp", componentes);
+}
+
+function salvarAluno(){
+    alunos.push(document.getElementById("nomeAluno").value);
+    localStorage.setItem("alunos", JSON.stringify(alunos));
+    listar("listaAlunos", alunos);
+    atualizarSelect();
+}
+
+function listar(id, array){
+    let ul = document.getElementById(id);
+    ul.innerHTML = array.map(e => `<li>${e}</li>`).join("");
+}
+
+function atualizarSelect(){
+    let select = document.getElementById("alunoSelect");
+    select.innerHTML = alunos.map(a => `<option>${a}</option>`).join("");
+}
+
+// CÁLCULO E LÓGICA DE APROVAÇÃO
+function calcular(){
+    let notas = [];
+    for(let i=1; i<=8; i++){
+        notas.push(parseFloat(document.getElementById("n"+i).value) || 0);
+    }
+
+    let b1 = (notas[0]+notas[1])/2;
+    let b2 = (notas[2]+notas[3])/2;
+    let b3 = (notas[4]+notas[5])/2;
+    let b4 = (notas[6]+notas[7])/2;
+
+    let sem1 = (b1+b2)/2;
+    let sem2 = (b3+b4)/2;
+
+    let rec1 = parseFloat(document.getElementById("rec1").value) || 0;
+    let rec2 = parseFloat(document.getElementById("rec2").value) || 0;
+
+    if(rec1 > sem1) sem1 = rec1;
+    if(rec2 > sem2) sem2 = rec2;
+
+    let mediaAnual = (sem1+sem2)/2;
+    let mediaFinal = mediaAnual;
+    let status = "";
+    let classeStatus = "";
+    let classeLuz = "";
+
+    // Lógica de Aprovação (Média 7)
+    if (mediaAnual >= 7) {
+        status = "APROVADO";
+        classeStatus = "aprovado";
+        classeLuz = "luz-verde";
+    } else {
+        let provaFinal = parseFloat(document.getElementById("final").value) || 0;
+        mediaFinal = (mediaAnual + provaFinal) / 2;
+        
+        if (mediaFinal >= 5) { // Na prova final a média geralmente cai para 5
+            status = "APROVADO PÓS FINAL";
+            classeStatus = "aprovado";
+            classeLuz = "luz-verde";
+        } else {
+            status = "REPROVADO";
+            classeStatus = "reprovado";
+            classeLuz = "luz-vermelha";
+        }
+    }
+
+    document.getElementById("resultadoNotas").innerHTML = `
+        <table>
+            <tr><th>B1</th><th>B2</th><th>B3</th><th>B4</th></tr>
+            <tr><td>${b1.toFixed(1)}</td><td>${b2.toFixed(1)}</td><td>${b3.toFixed(1)}</td><td>${b4.toFixed(1)}</td></tr>
+        </table>
+        <div class="status-container ${classeStatus}">
+            <div class="luz ${classeLuz}"></div>
+            <span>${status} - MÉDIA: ${mediaFinal.toFixed(1)}</span>
+        </div>
+    `;
+}
+
+// Inicialização
+listar("listaEscolas", escolas);
+listar("listaTurmas", turmas);
+listar("listaComp", componentes);
+listar("listaAlunos", alunos);
+atualizarSelect();
+if(localStorage.getItem("anoLetivo")) document.getElementById("anoExibido").innerText = "Ano Atual: " + localStorage.getItem("anoLetivo");
+
+</script>
+</body>
+</html>

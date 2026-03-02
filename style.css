@@ -1,0 +1,179 @@
+
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Roboto', Arial, sans-serif;
+}
+
+/* Body */
+body {
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+/* Header */
+header {
+  background-color: #fff;
+  border-bottom: 3px solid #e60012;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #e60012;
+}
+
+header nav a {
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: 500;
+  color: #333;
+  transition: 0.3s;
+}
+
+header nav a:hover {
+  color: #e60012;
+}
+
+/* Container de produtos */
+.produtos-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  padding: 0 20px;
+}
+
+/* Card produto */
+.produto {
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  text-align: center;
+  padding: 20px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.produto:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* Imagem */
+.imagem-produto {
+  max-width: 100%;
+  height: 200px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+/* Nome */
+.nome-produto {
+  font-size: 1.3rem;
+  color: #111;
+  margin-bottom: 10px;
+}
+
+/* Descrição */
+.descricao-produto {
+  font-size: 0.95rem;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+/* Preço */
+.preco {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+}
+
+.preco span {
+  font-weight: bold;
+  color: #e60012;
+  font-size: 1.3rem;
+}
+
+/* Botão */
+button {
+  padding: 10px 20px;
+  background-color: #033eff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #0353ff;
+}
+
+/* Footer */
+footer {
+  margin-top: 50px;
+  background: #111;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9rem;
+}
+      
+/*css novo*/
+
+
+label {
+  margin: 10px 0 5px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* Container do cadastro */
+#loginForm {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+  width: 350px;
+  display: flex;
+  flex-direction: column;
+}
+/* Labels */
+label {
+  margin: 10px 0 5px;
+  font-weight: 500;
+  color: #333;
+}
+body {
+  background-color: #f5f5f5;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/* Título */
+#loginForm::before {
+  content: "Login";
+  display: block;
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #6c6b72;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Roboto', Arial, sans-serif;
+}
